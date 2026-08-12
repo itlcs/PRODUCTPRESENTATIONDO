@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Your appointment with Sofia — Product Presentation</title>
+<style>
+  :root{--navy:#003359;--red:#f12c3e;--cyan:#64cfe9;--lblue:#0082a9;--ink:#1a2b3c;--line:#dde3ea;--paper:#f4f7fa;--good:#1a6b1a;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{height:100%;}
+  body{font-family:"Avenir Next","Avenir","Segoe UI",Arial,sans-serif;background:#e9edf2;color:var(--ink);
+       line-height:1.5;display:flex;align-items:center;justify-content:center;padding:14px;}
+  .stage{width:100%;max-width:1180px;height:100%;min-height:560px;max-height:100%;background:#fff;
+         border-radius:14px;box-shadow:0 4px 24px rgba(0,0,0,.12);overflow:hidden;display:flex;flex-direction:column;}
+
+  header{background:var(--navy);color:#fff;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
+  header h1{font-size:17px;font-weight:700;}
+  header p{font-size:12.5px;color:#9db4cc;margin-top:2px;}
+  .turnpill{background:#0b2740;border-radius:999px;padding:7px 16px;font-size:12.5px;font-weight:700;color:#9db4cc;white-space:nowrap;}
+
+  .body{display:flex;flex:1;min-height:0;}
+  .talk{flex:1;padding:24px 28px;overflow-y:auto;}
+  .side{width:310px;border-left:1px solid var(--line);background:var(--paper);padding:20px;display:flex;flex-direction:column;gap:16px;overflow-y:auto;}
+
+  .line{display:flex;gap:11px;margin-bottom:14px;animation:in .3s ease both;}
+  @keyframes in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+  .who{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff;margin-top:2px;}
+  .who.s{background:#b7c1cb;} .who.y{background:var(--navy);}
+  .bub{padding:10px 14px;border-radius:12px;font-size:14.5px;max-width:86%;}
+  .line.s .bub{background:#f2f4f6;color:#3c4a58;} .line.y .bub{background:#eaf2f8;}
+  .bub em{color:#8fa0b2;font-style:italic;}
+
+  .coach{margin:6px 0 18px 43px;padding:11px 14px;border-radius:10px;font-size:13.5px;animation:in .3s ease both;}
+  .coach.ok{background:#eef7f1;border-left:3px solid var(--good);color:#23532b;}
+  .coach.no{background:#fdeef0;border-left:3px solid var(--red);color:#8a1a12;}
+  .coach b{display:block;margin-bottom:3px;}
+
+  .opts{padding:16px 28px 20px;border-top:1px solid var(--line);background:#fff;}
+  .opts .q{font-size:11px;font-weight:700;letter-spacing:.12em;color:#8fa0b2;text-transform:uppercase;margin-bottom:11px;}
+  .opt{display:block;width:100%;text-align:left;appearance:none;cursor:pointer;font-family:inherit;font-size:14.5px;
+       padding:13px 16px;margin-bottom:9px;border:1.5px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);transition:.15s;}
+  .opt:hover{border-color:var(--navy);background:#f7fafc;}
+  .cont{appearance:none;border:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;
+        padding:11px 26px;border-radius:8px;background:var(--navy);color:#fff;}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px;}
+  .card h3{font-size:10px;font-weight:700;letter-spacing:.12em;color:#8fa0b2;text-transform:uppercase;margin-bottom:9px;}
+  .card ul{list-style:none;font-size:13px;color:#43596e;}
+  .card li{padding:3px 0 3px 12px;position:relative;}
+  .card li:before{content:"";position:absolute;left:0;top:11px;width:4px;height:4px;border-radius:50%;background:#b7c1cb;}
+  .meterwrap{display:flex;align-items:flex-end;gap:13px;}
+  .meter{flex:none;width:30px;height:110px;min-height:70px;background:#e6ebf0;border-radius:8px;position:relative;overflow:hidden;}
+  .fill{position:absolute;left:0;right:0;bottom:0;border-radius:8px;transition:height .5s cubic-bezier(.4,0,.2,1),background .35s;}
+  .mval{font-size:27px;font-weight:700;line-height:1;}
+  .thought{font-size:13.5px;line-height:1.55;font-style:italic;color:#43596e;border-left:3px solid #d7dde4;padding-left:11px;}
+  .thought.cold{border-left-color:var(--red);color:#7a4a4f;}
+  .thought.warm{border-left-color:var(--good);color:#2f4f38;}
+
+  /* ---- pantalla final ---- */
+  .end{padding:26px 30px;overflow-y:auto;}
+  .verdict{font-size:26px;font-weight:700;margin-bottom:6px;}
+  .verdict.win{color:var(--good);} .verdict.mid{color:#c07d1a;} .verdict.lose{color:var(--red);}
+  .endline{font-size:15.5px;color:#43596e;margin-bottom:20px;}
+  .trace{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:20px;}
+  .trace td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top;}
+  .trace td.n{width:34px;font-weight:700;color:#8fa0b2;}
+  .trace td.m{width:26px;font-weight:700;text-align:center;}
+  .trace .yes{color:var(--good);} .trace .nope{color:var(--red);}
+  .again{appearance:none;border:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;
+         padding:12px 28px;border-radius:8px;background:var(--red);color:#fff;}
+
+  @media(max-width:900px){.body{flex-direction:column;}.side{width:auto;border-left:none;border-top:1px solid var(--line);}}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <header>
+    <div>
+      <h1>Your appointment with Sofia</h1>
+      <p>You are the consultant <b style="color:#fff">(You)</b>. Sofia <b style="color:#fff">(S)</b> is your prospect. Six decisions — she reacts to every one.</p>
+    </div>
+    <div class="turnpill" id="pill">Decision 1 of 6</div>
+  </header>
+
+  <div class="body" id="playArea">
+    <div class="talk" id="talk"></div>
+    <div class="side">
+      <div class="card">
+        <h3>Your notes on Sofia</h3>
+        <ul>
+          <li>University student, 21</li>
+          <li>Exchange programme next year</li>
+          <li>Studies at odd hours — often after 11pm</li>
+          <li>Started a language course once and did not finish it</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Can Sofia picture herself there?</h3>
+        <div class="meterwrap">
+          <div class="meter"><div class="fill" id="fill"></div></div>
+          <div><div class="mval" id="mval">25</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>What Sofia is thinking</h3>
+        <div class="thought" id="thought">She has just sat down. Nothing has happened yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="opts" id="opts"></div>
+
+</div>
+
+<script>
+/* ==========================================================
+   DO · the learner decides, and Sofia reacts.
+   State-based branching: her state decides which version of
+   the next moment she gives you, so the same wrong choice
+   costs more later than it does early.
+   ========================================================== */
+
+var START = 25;
+
+var TURNS = [
+  {
+    ask:"How do you open?",
+    setup:{ any:["s","So… I saw your ad. I need English for an exchange programme next year."] },
+    opts:[
+      {t:"Tell her how you learned your first language — listening first, speaking later.", d:12, ok:true,
+       reply:["s","<em>(pauses)</em> Huh. I never thought about it like that. I always assumed I was just… bad at this."],
+       think:"Maybe I’m not bad at languages. Maybe I started in the wrong place.",
+       tech:"The natural-learning story",
+       note:"She just told you something she had not planned to say. The story reframed what she expects learning to feel like, and it opened the door on the fear underneath."},
+      {t:"Explain what we have: the app, the sitcom, the digital workbooks.", d:-6,
+       reply:["s","Okay. So it’s an app."],
+       think:"It’s an app and some classes. Same as the last one.",
+       tech:"None — a feature list",
+       note:"All true, and it starts cold. She has no picture to attach any of it to, so it sounds like every other school she has looked at."},
+      {t:"Ask what budget she has in mind, so you can point her to the right course.", d:-14,
+       reply:["s","I mean… I don’t know. I’d have to see."],
+       think:"I came to find out how it works and the first thing she asks is what I can pay.",
+       tech:"None — price first",
+       note:"Now the conversation is about money, and nothing has been built for the money to be compared against."}
+    ]
+  },
+  {
+    ask:"What do you say?",
+    setup:{ any:["s","Can I ask something? I study really late. Like eleven at night. Is that going to be a problem?"] },
+    opts:[
+      {t:"Tell her most of our students study in the evening too.", d:-4,
+       reply:["s","Okay, but… that doesn’t really answer it for me."],
+       think:"That wasn’t an answer. She just told me other people exist.",
+       tech:"None — reassurance without content",
+       note:"True and empty. Her concern is answered by how the method actually works, not by other students."},
+      {t:"Explain that the preparation is online and available whenever she wants, then check that fits her.", d:11, ok:true,
+       reply:["s","So I could do the prep at eleven and still come in for the class part. That actually solves it."],
+       think:"That solves the thing I was most worried about.",
+       tech:"“For you” + partial close",
+       note:"You answered with the method itself and then confirmed it fits. She said yes to something small."},
+      {t:"Move on and show her the prices, so she can see what fits her.", d:-12,
+       reply:["s","…I asked about the schedule."],
+       think:"She’s not listening to me.",
+       tech:"None — price first",
+       note:"She asked a question and got a price list. Nothing costs more than being visibly not listened to."}
+    ]
+  },
+  {
+    ask:"You have just told her the class is a maximum of four students. What now?",
+    setup:{
+      warm:["s","And the classes — how many people are in one?"],
+      cold:["s","Okay. And the classes, how do those work?"]
+    },
+    opts:[
+      {t:"Move on to the next part of the method — there is a lot to cover.", d:-5,
+       reply:["s","Right."],
+       think:"Four people. Okay. Why does that matter to me?",
+       tech:"None — feature named, not translated",
+       note:"You named it and left it. A feature only sells once it is tied to what this person actually wants."},
+      {t:"Tell her that means far more speaking time — so by the time she lands, speaking in a small group is not new.", d:12, ok:true,
+       reply:["s","So by the time I land, speaking in front of people won’t be the new part. That’s… yeah. That’s the thing I’m scared of."],
+       think:"That’s exactly what I’m afraid of over there. And she just described the fix.",
+       tech:"“For you” tied to her goal",
+       note:"Same feature, aimed at her exchange programme. Notice she named her fear out loud — that only happens once someone feels understood."},
+      {t:"Mention the classes fill up quickly, so it is worth deciding soon.", d:-8,
+       reply:["s","Okay… so I should decide fast, is that it?"],
+       think:"Here comes the pressure.",
+       tech:"None — scarcity",
+       note:"Urgency without value reads as pressure. She has not been given a reason to want it yet, so all she hears is the push."}
+    ]
+  },
+  {
+    ask:"She has now mentioned the unfinished course twice. What do you do?",
+    setup:{
+      warm:["s","I did a course once, you know. Years ago. I didn’t finish it."],
+      cold:["s","<em>(shrugs)</em> I did a course once. Didn’t finish it. That’s kind of why I’m being careful."]
+    },
+    opts:[
+      {t:"Leave it — if it is really blocking her she will bring it up properly.", d:-10,
+       reply:["s","<em>(changes the subject)</em> Anyway. What else is there?"],
+       think:"She didn’t say anything. So it probably happens to everyone and nobody does anything about it.",
+       tech:"None — the doubt left alive",
+       note:"Twice is bringing it up properly. Unanswered now, it comes back at the close as “I need to think about it” — and by then it costs far more."},
+      {t:"Answer it without being asked: she is never on her own — consultant, coaches and teachers keep her on track.", d:13, ok:true,
+       reply:["s","So somebody would actually notice if I stopped coming. That’s… that’s the part that went wrong last time."],
+       think:"Last time I just disappeared and nobody called. That was the whole problem.",
+       tech:"The support system",
+       note:"You handled the fear while it was still a doubt. She has now told you exactly why the last course failed — which is information you could not have asked for."},
+      {t:"Reassure her that the method works for everyone who follows it.", d:-6,
+       reply:["s","<em>(small smile)</em> That’s what they said last time too."],
+       think:"That’s what the other place said.",
+       tech:"None — a claim, not an answer",
+       note:"“It works for everyone” is exactly what she was told before, and it did not. A general promise cannot answer a specific failure."}
+    ]
+  },
+  {
+    ask:"She has gone quiet. What do you do?",
+    setup:{
+      warm:["s","<em>(quiet for a moment)</em> It sounds good. I just… I don’t know if it’s worth it."],
+      cold:["s","<em>(looking at the door)</em> I don’t know. I’m not sure it’s worth it."]
+    },
+    opts:[
+      {t:"Offer her a student discount to make the decision easier.", d:-15,
+       reply:["s","So… it was more expensive five minutes ago?"],
+       think:"If the price can just drop, what was the real price?",
+       tech:"None — a discount",
+       note:"The moment you discount, the number becomes negotiable and the value becomes doubtful. And she never said the problem was money."},
+      {t:"Stack what she gets — unlimited practice, a schedule that fits, the community — then land the written guarantee.", d:14, ok:true,
+       reply:["s","It’s in writing? <em>(pause)</em> Okay. That changes it."],
+       think:"If it’s in writing then it isn’t only my risk. That’s different from last time.",
+       tech:"Stack the value → risk reversal",
+       note:"“Is it worth it?” is really “what if it doesn’t work?”. You answered the risk instead of arguing about the number — and never discounted."},
+      {t:"Go back over the method so she can see everything she gets.", d:-8,
+       reply:["s","You already told me all that."],
+       think:"Repeating it louder doesn’t make it different.",
+       tech:"None — repetition",
+       note:"Saying it again does not add value; it signals you have nothing else. What was missing was the risk, not the information."}
+    ]
+  },
+  {
+    ask:"Last move. How do you close?",
+    setup:{
+      warm:["s","<em>(waiting)</em>"],
+      cold:["s","<em>(gathering her bag)</em>"]
+    },
+    opts:[
+      {t:"Summarise everything you have covered so she has it clear.", d:-4,
+       reply:["s","Yeah. Thanks. Let me take it in."],
+       think:"That was a lot. I’ll think about it later.",
+       tech:"None — a summary",
+       note:"A summary makes you say the last word. The prospect leaves without ever having agreed to anything."},
+      {t:"Ask her whether she can see herself speaking English in a class like this.", d:11, ok:true,
+       reply:["s","Honestly? Yeah. I can."],
+       think:"I can actually see it. That hasn’t happened before.",
+       tech:"Partial close",
+       note:"You ended on a question, so she said the last word — and it was yes. Nothing was discounted and no price was mentioned."},
+      {t:"Ask if she would like to see the prices now.", d:-10,
+       reply:["s","Sure, send them over and I’ll have a look."],
+       think:"Now it’s a number I compare with the other schools.",
+       tech:"None — price at the close",
+       note:"You handed her the one thing she can compare on a spreadsheet, before she had decided she wanted it."}
+    ]
+  }
+];
+
+var ENDINGS = [
+  {min:75, cls:"win",  v:"She enrolled.",
+   line:"Sofia: “When can I start?” — you never mentioned a price and you never discounted. She decided she wanted it first.",
+   s:"I can see myself doing this. And if I stop showing up, somebody will notice."},
+  {min:45, cls:"mid",  v:"She left undecided.",
+   line:"Sofia: “Can I think about it and call you tomorrow?” — not lost, but nothing was settled either. Some of it landed and some of it did not.",
+   s:"Some of that was good. I still don’t know if it’s different from the last one."},
+  {min:0,  cls:"lose", v:"She asked you to send information.",
+   line:"Sofia: “Can you send me some information?” — the polite version of no. She could not picture herself doing it, so there was nothing left but the price.",
+   s:"She was nice. I still don’t really know what I’d be signing up for."}
+];
+
+var turn = 0, meter = START, log = [], locked = false;
+
+function state(){ return meter >= 55 ? 'warm' : 'cold'; }
+function el(id){ return document.getElementById(id); }
+
+function bub(l){
+  var w = l[0]==='s' ? 'S' : 'You';
+  return '<div class="line '+l[0]+'"><div class="who '+l[0]+'">'+w+'</div><div class="bub">'+l[1]+'</div></div>';
+}
+
+function paintMeter(){
+  var c = meter>=60 ? '#1a6b1a' : (meter>=35 ? '#e8a33d' : '#f12c3e');
+  el('fill').style.height = Math.max(2, meter)+'%';
+  el('fill').style.background = c;
+  el('mval').textContent = Math.round(meter);
+  el('mval').style.color = c;
+}
+function think(txt, tone){
+  var t = el('thought'); t.textContent = '“'+txt+'”';
+  t.className = 'thought ' + (tone||'');
+}
+
+function showTurn(){
+  var T = TURNS[turn];
+  el('pill').textContent = 'Decision '+(turn+1)+' of 6';
+  var s = T.setup.any || T.setup[state()];
+  el('talk').innerHTML += bub(s);
+  el('talk').scrollTop = el('talk').scrollHeight;
+
+  var h = '<div class="q">'+T.ask+'</div>';
+  T.opts.forEach(function(o,i){ h += '<button class="opt" onclick="choose('+i+')">'+o.t+'</button>'; });
+  el('opts').innerHTML = h;
+  locked = false;
+}
+
+function choose(i){
+  if (locked) return; locked = true;
+  var o = TURNS[turn].opts[i];
+
+  meter = Math.max(0, Math.min(100, meter + o.d));
+  log.push({turn:turn+1, ok:!!o.ok, tech:o.tech, label:o.t});
+
+  el('talk').innerHTML += bub(["y", o.t]) + bub(o.reply);
+  el('talk').innerHTML += '<div class="coach '+(o.ok?'ok':'no')+'"><b>'+o.tech+
+    (o.ok ? '  ·  +'+o.d : '  ·  '+o.d)+'</b>'+o.note+'</div>';
+  el('talk').scrollTop = el('talk').scrollHeight;
+
+  paintMeter();
+  think(o.think, meter>=60 ? 'warm' : (meter>=35 ? '' : 'cold'));
+
+  el('opts').innerHTML = '<button class="cont" onclick="next()">'+
+    (turn===TURNS.length-1 ? 'See how it ended' : 'Continue')+'</button>';
+}
+
+function next(){
+  turn++;
+  if (turn < TURNS.length){ showTurn(); } else { finish(); }
+}
+
+function finish(){
+  var e = ENDINGS.filter(function(x){ return meter >= x.min; })[0];
+  var right = log.filter(function(l){ return l.ok; }).length;
+
+  var rows = log.map(function(l){
+    return '<tr><td class="n">'+l.turn+'</td><td class="m '+(l.ok?'yes':'nope')+'">'+(l.ok?'✓':'✗')+
+           '</td><td>'+l.label+'</td><td style="color:#8fa0b2;width:190px">'+l.tech+'</td></tr>';
+  }).join('');
+
+  el('playArea').outerHTML =
+    '<div class="end" id="playArea">'+
+      '<div class="verdict '+e.cls+'">'+e.v+'</div>'+
+      '<div class="endline">'+e.line+'</div>'+
+      '<div class="thought '+(e.cls==='win'?'warm':(e.cls==='lose'?'cold':''))+'" style="margin-bottom:22px">“'+e.s+'”</div>'+
+      '<div style="font-size:11px;font-weight:700;letter-spacing:.12em;color:#8fa0b2;text-transform:uppercase;margin-bottom:8px">'+
+        'Your six decisions — '+right+' of 6 used a technique</div>'+
+      '<table class="trace">'+rows+'</table>'+
+      '<div style="font-size:14px;color:#43596e;margin-bottom:20px">'+
+        (right===6 ? 'Every move was a technique from the module, in the right order. That is what the 30-day observation is looking for.'
+                   : 'Look at the rows marked ✗. In each one the thing that was missing was not information — it was a technique: a “for you”, a partial close, an unspoken fear answered, or the risk reversed.')+
+      '</div>'+
+      '<button class="again" onclick="location.reload()">Try the appointment again</button>'+
+    '</div>';
+  el('opts').innerHTML = '';
+  el('pill').textContent = 'Appointment over';
+}
+
+paintMeter();
+showTurn();
+</script>
+</body>
+</html>
